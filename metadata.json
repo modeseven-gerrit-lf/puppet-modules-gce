@@ -1,0 +1,14 @@
+{
+  "name": "linuxfoundation-gce",
+  "version": "0.1.0",
+  "author": "linuxfoundation",
+  "summary": "Manages changes specific to instances on the GCE platform",
+  "license": "Apache-2.0",
+  "source": "https://gerrit.linuxfoundation.org/infra/puppet/modules/gce",
+  "project_page": "https://gerrit.linuxfoundation.org/infra/#/admin/projects/puppet/modules/gce",
+  "issues_url": "https://gerrit.linuxfoundation.org/infra/#/admin/projects/puppet/modules/gce",
+  "dependencies": [
+    {"name":"puppetlabs-stdlib","version_requirement":">= 1.0.0"}
+  ]
+}
+
