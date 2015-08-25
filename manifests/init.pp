@@ -44,5 +44,42 @@
 #
 class gce {
 
+  service { 'gce-hostname':
+    ensure => running,
+    enable => true,
+    name => 'gce-hostname.service',
+    hasstatus => false,
+    require => [
+      File['/usr/local/bin/gce-fix-hostname.sh'],
+      File['/usr/lib/systemd/system/gce-hostname.service']
+    ]
+  }
+
+  file { '/usr/local/bin/gce-fix-hostname.sh':
+    owner => 'root',
+    group => 'root',
+    mode => '0755',
+    source => [
+      'puppet:///modules/gce/gce-fix-hostname.sh',
+    ],
+    checksum => 'sha256'
+  }
+
+  file { '/usr/lib/systemd/system/gce-hostname.service':
+    owner => 'root',
+    group => 'root',
+    mode => '0644',
+    source => [
+      'puppet:///modules/gce/gce-hostname.service',
+    ],
+    checksum => 'sha256'
+  }
+
+  # Disable the addition of password-less sudo for gce accounts
+  service { 'google-accounts-manager':
+    ensure => stopped,
+    enable => false,
+    name => 'google-accounts-manager.service'
+  }
 
 }
