@@ -82,4 +82,11 @@ class gce {
     name => 'google-accounts-manager.service'
   }
 
+  file_line { 'eth0-peerdns':
+    ensure => present,
+    line   => 'PEERDNS=no',
+    path   => '/etc/sysconfig/network-scripts/ifcfg-eth0',
+    match  => '^PEERDNS',
+  }
+
 }
