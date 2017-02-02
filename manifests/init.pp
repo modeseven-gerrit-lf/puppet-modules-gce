@@ -45,31 +45,31 @@
 class gce {
 
   service { 'gce-hostname':
-    ensure => running,
-    enable => true,
-    name => 'gce-hostname.service',
+    ensure    => running,
+    enable    => true,
+    name      => 'gce-hostname.service',
     hasstatus => false,
-    require => [
+    require   => [
       File['/usr/local/bin/gce-fix-hostname.sh'],
       File['/usr/lib/systemd/system/gce-hostname.service']
     ]
   }
 
   file { '/usr/local/bin/gce-fix-hostname.sh':
-    owner => 'root',
-    group => 'root',
-    mode => '0755',
-    source => [
+    owner    => 'root',
+    group    => 'root',
+    mode     => '0755',
+    source   => [
       'puppet:///modules/gce/gce-fix-hostname.sh',
     ],
     checksum => 'sha256'
   }
 
   file { '/usr/lib/systemd/system/gce-hostname.service':
-    owner => 'root',
-    group => 'root',
-    mode => '0644',
-    source => [
+    owner    => 'root',
+    group    => 'root',
+    mode     => '0644',
+    source   => [
       'puppet:///modules/gce/gce-hostname.service',
     ],
     checksum => 'sha256'
@@ -79,7 +79,7 @@ class gce {
   service { 'google-accounts-manager':
     ensure => stopped,
     enable => false,
-    name => 'google-accounts-manager.service'
+    name   => 'google-accounts-manager.service'
   }
 
   file_line { 'eth0-peerdns':
@@ -89,4 +89,16 @@ class gce {
     match  => '^PEERDNS',
   }
 
+  file_line { 'eth0-peerntp':
+    ensure => present,
+    line   => 'PEERNTP=no',
+    path   => '/etc/sysconfig/network-scripts/ifcfg-eth0',
+    match  => '^PEERNTP',
+  }
+
+  file_line { 'NM-no-ntp-server':
+    ensure => absent,
+    line   => 'also request ntp-servers;',
+    path   => '/var/lib/NetworkManager/dhclient-eth0.conf',
+  }
 }
